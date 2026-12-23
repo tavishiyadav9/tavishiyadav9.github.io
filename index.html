@@ -77,7 +77,7 @@ $('grid').innerHTML=P.map((p,i)=>`<div class="card"><b>${p.k}</b><small>${p.c}</
 const N=['projects','experience'],T=N.map((_,i)=>$('t'+i)),V=N.map($),hash=h=>{try{history.replaceState(null,'',h||location.pathname+location.search)}catch{}};
 const tab=(i,f)=>{T.forEach((t,k)=>{t.setAttribute('aria-selected',k==i);t.tabIndex=k==i?0:-1;V[k].hidden=k!=i});if(f)T[i].focus()};
 const pick=(i,f)=>{tab(i,f);hash(i?'#'+N[i]:'')};
-T.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:2}[e.key];if(d)pick((i+d)%3,1)}});
+T.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:1}[e.key];if(d)pick((i+d)%2,1)}});
 const show=i=>{n=(i+P.length)%P.length;const p=P[n];$('dt').textContent=p.t;$('dm').textContent=p.m;
 $('db').innerHTML='<div style="display:grid;gap:14px">'+p.b.map(([h,x])=>`<div><h3>${h}</h3><p>${x}</p></div>`+(h=='Result'&&p.bars?`<div><h3>Confident wrong answers, share of all questions</h3>${p.bars.map(([l,v])=>`<div class="bar"><span>${l}</span><i style="width:${v/52.5*100}%"></i><b>${v}%</b></div>`).join('')}</div>`:'')).join('')+'</div>';
 $('dl').innerHTML=p.u?`<a href="${p.u}">${p.l||'Code on GitHub'}</a>`:'';if(!D.open)D.showModal();D.scrollTop=0;hash('#'+p.id)};
