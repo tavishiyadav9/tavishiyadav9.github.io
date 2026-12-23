@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1d27);--ink:light-dark(#0f2c39,#e9f4f7);--soft:light-dark(#4c6470,#a9c3cc);--line:light-dark(#c9dde2,#2a4a57);--band:light-dark(#eaf5f5,#0a1d27);--card:light-dark(#fff,#12303d);--blue:light-dark(#0b6272,#7fd6e0);--btn:#0b6272}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1d27);--ink:light-dark(#0f2c39,#e9f4f7);--soft:light-dark(#4c6470,#a9c3cc);--line:light-dark(#c9dde2,#2a4a57);--band:light-dark(#eaf5f5,#0a1d27);--card:light-dark(#fff,#12303d);--blue:light-dark(#0b6272,#7fd6e0);--btn:#0b6272;--hot:light-dark(#b8401c,#ff9d7d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Manrope",system-ui,sans-serif;overflow-x:clip}
@@ -28,7 +28,7 @@ nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600}nav a{padding:10px 
 .card:hover{border-color:var(--blue)}.card b{font-size:27px;line-height:1.15;letter-spacing:-.01em;color:var(--blue);font-weight:700}
 .card small{font-size:14px;color:var(--soft)}.card strong{font-size:18px;line-height:1.25;margin-top:10px;font-weight:600}.card span{font-size:15px}
 .foot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:auto;padding-top:8px;font-weight:600;font-size:15px}.foot button{font:inherit;color:var(--blue);background:none;border:0;padding:4px 0;cursor:pointer}.foot button::after{content:"";position:absolute;inset:0;border-radius:8px}.foot button:focus-visible{outline:0}.foot button:focus-visible::after{outline:3px solid var(--blue);outline-offset:2px}.foot a{position:relative;z-index:1;padding:4px 0}
-.xp{display:grid;gap:20px;padding-top:4px}.xp article{display:grid;grid-template-columns:minmax(0,23.5em) minmax(0,1fr);gap:6px clamp(20px,3vw,40px)}.xp article+article{border-top:1px solid var(--line);padding-top:20px}.xp h2{font-size:18px;line-height:1.3;letter-spacing:0}.xp .meta{font-size:15px;margin-top:2px}.xp ul{padding-inline-start:18px;max-width:46em}.xp li+li{margin-top:4px}
+.tl{list-style:none;margin:0;padding:6px 0 0}.tl>li{position:relative;display:grid;grid-template-columns:8em minmax(0,1fr);gap:0 56px;padding-bottom:16px}.tl time{text-align:end;padding-top:20px;font-weight:700;color:var(--hot)}.tl>li::before{content:"";position:absolute;left:calc(8em + 27px);top:0;bottom:0;width:2px;background:var(--line)}.tl>li:first-child::before{top:32px}.tl>li:last-child::before{bottom:auto;height:32px}.tl>li::after{content:"";position:absolute;left:calc(8em + 20px);top:24px;width:16px;height:16px;border-radius:50%;background:var(--hot);border:3px solid var(--band)}.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px}.box h2{font-size:19px;letter-spacing:0}.box ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}.box li{font-size:14px;padding:4px 12px;border-radius:99px;background:var(--band)}
 dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:10px;padding:0;background:var(--card);color:var(--ink);overflow:auto}dialog::backdrop{background:#0a121bb3}
 .in{padding:clamp(18px,3vw,32px);display:grid;gap:14px}.in h2{font-size:28px;padding-inline-end:52px}.meta{color:var(--soft)}
 .in h3{font-size:16px;margin-bottom:2px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:16px}
@@ -36,7 +36,7 @@ dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
 #x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;background:none;color:inherit;font-size:28px;line-height:1;cursor:pointer}
 .bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:15px;padding:3px 0}.bar i{display:block;height:18px;background:var(--line);border-radius:2px}.bar:last-child i{background:var(--btn)}.bar b{text-align:end}
 @media(max-width:900px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.xp article{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.tl>li{grid-template-columns:minmax(0,1fr);padding-inline-start:30px}.tl time{text-align:start;padding:2px 0 6px}.tl time br{display:none}.tl time br+span::before{content:", "}.tl>li::before{left:7px}.tl>li:first-child::before{top:12px}.tl>li:last-child::before{height:12px}.tl>li::after{left:0;top:5px}}
 @media(max-width:560px){.tabs{gap:0;justify-content:space-between;flex-wrap:nowrap}.tabs button{font-size:min(16px,4.1vw);white-space:nowrap}#grid{grid-template-columns:minmax(0,1fr);gap:10px}.card{padding:14px 16px}.card span{display:none}.card strong{margin-top:4px}.foot{padding-top:4px}.top{align-items:flex-start}.top img{width:76px}.top p{font-size:16px}.bar{grid-template-columns:minmax(0,1fr) 3.6em}.bar span{grid-column:1/-1}}
 body{background:var(--band)}header{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='260'%3E%3Ccircle cx='1350' cy='108' r='42' fill='%23ff8a65'/%3E%3Cpath fill='%23155a70' d='M700 260C850 190 960 176 1090 150c130-26 230-62 350-40v150z'/%3E%3Cpath fill='%2317627a' d='M980 260c110-52 200-40 290-74 70-27 120-34 170-28v102z'/%3E%3Cpath fill='%230d3f52' d='M0 260c200-62 330-22 520-32s300-50 470-34 260 52 450 20v46z'/%3E%3C/svg%3E") right bottom no-repeat,linear-gradient(100deg,#0a2f3f,#125066) #0c3547;color:#fff}header a{color:#ffd0be}header a:focus-visible{outline-color:#fff}.top img{border:4px solid #fff}h1{font-weight:800}
 .work{padding-top:14px}.card{border-radius:16px}.card b{color:light-dark(#b8401c,#ff9d7d);font-weight:800}.foot button::after{border-radius:16px}.tabs [aria-selected=true]{border-color:light-dark(#d9532a,#ff9d7d)}
@@ -47,16 +47,17 @@ body{background:var(--band)}header{background:url("data:image/svg+xml,%3Csvg xml
 <nav aria-label="Links"><a href="https://www.linkedin.com/in/tavishiyadav/">LinkedIn</a><a href="https://github.com/tavishiyadav9">GitHub</a><a href="mailto:tavishiyadav.pro@gmail.com">tavishiyadav.pro@gmail.com</a></nav></div></div></header>
 <main><section class="work"><div class="tabs" role="tablist" aria-label="Sections"><button role="tab" id="t0" aria-controls="projects" aria-selected="true">Projects</button><button role="tab" id="t1" aria-controls="experience" aria-selected="false" tabindex="-1">Professional experience</button><button role="tab" id="t2" aria-controls="education" aria-selected="false" tabindex="-1">Education</button></div>
 <div id="projects" role="tabpanel" aria-labelledby="t0"><div id="grid"></div></div>
-<div id="experience" role="tabpanel" aria-labelledby="t1" hidden><div class="xp">
-<article><div><h2>SupplyBistro</h2><p class="meta">Product Analyst Intern, May to July 2026</p></div><ul><li>Owned product definition for four areas of an online marketplace: sign-up, accounts, billing and deferred payments.</li><li>Designed the user flows and checked finished work against the acceptance criteria.</li></ul></article>
-<article><div><h2>Freshworks</h2><p class="meta">Software Engineer in Test, then Senior. 2020 to 2021 and 2022 to 2025</p></div><ul><li>Led a 9-member development and QA squad on a Freshservice feature that connects with Microsoft Teams and Slack and adds AI chat summaries.</li><li>Cut regression testing from 3 days to 4 hours with an automation framework.</li><li>Sped up customer issue resolution by 40% with a clearer escalation process.</li></ul></article>
-<article><div><h2>Cornell University</h2><p class="meta">Grader, January to December 2026</p></div><ul><li>Graded for Applied AI for Technical Teams, Product Management and Project Management.</li></ul></article>
-</div></div>
-<div id="education" role="tabpanel" aria-labelledby="t2" hidden><div class="xp">
-<article><div><h2>Cornell University</h2><p class="meta">M.Eng. Engineering Management, December 2026</p></div><ul><li>Highest grade in the Engineering Applications of AI course (ENMGT 5400).</li><li>Vice President, Graduate Product Management Club, fall 2026.</li></ul></article>
-<article><div><h2>SRM Institute of Science and Technology</h2><p class="meta">B.Tech. Computer Science and Engineering, 2020</p></div><ul><li>Undergraduate research presented at ICIoT 2020.</li></ul></article>
-<article><div><h2>Certificates</h2></div><ul><li>Product Management, Indian School of Business, 2025</li><li>Business Analytics, Indian Institute of Science and TalentSprint, 2024</li></ul></article>
-</div></div></section></main>
+<div id="experience" role="tabpanel" aria-labelledby="t1" hidden><ol class="tl">
+<li><time>Summer 2026</time><div class="box"><div><h2>Product Analyst Intern</h2><p class="meta">SupplyBistro</p></div><ul><li>Product management</li><li>User stories</li><li>User flows</li><li>Wireframes</li></ul></div></li>
+<li><time>2026</time><div class="box"><div><h2>Grader</h2><p class="meta">Cornell University</p></div><ul><li>Applied AI</li><li>Product management</li><li>Project management</li></ul></div></li>
+<li><time>2022 to 2025<br><span>2020 to 2021</span></time><div class="box"><div><h2>Software Engineer in Test, then Senior</h2><p class="meta">Freshworks</p></div><ul><li>Team leadership</li><li>API integrations</li><li>Automation</li></ul></div></li>
+</ol></div>
+<div id="education" role="tabpanel" aria-labelledby="t2" hidden><ol class="tl">
+<li><time>2025 to 2026</time><div class="box"><div><h2>M.Eng. Engineering Management</h2><p class="meta">Cornell University. Specialization: Entrepreneurship and Product Management</p></div></div></li>
+<li><time>2025</time><div class="box"><div><h2>Post Graduate Program in Product Management</h2><p class="meta">Indian School of Business</p></div></div></li>
+<li><time>2024</time><div class="box"><div><h2>Post Graduate Program in Business Analytics</h2><p class="meta">Indian Institute of Science and TalentSprint</p></div></div></li>
+<li><time>2016 to 2020</time><div class="box"><div><h2>B.Tech. Computer Science and Engineering</h2><p class="meta">SRM Institute of Science and Technology</p></div></div></li>
+</ol></div></section></main>
 <dialog id="dlg" aria-labelledby="dt"><button id="x" aria-label="Close">&times;</button><div class="in"><h2 id="dt"></h2><p class="meta" id="dm"></p><div id="db"></div><div class="row"><span id="dl"></span><i></i><button id="pv">Previous</button><button id="nx">Next</button></div></div></dialog>
 <script>
 {
