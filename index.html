@@ -40,6 +40,10 @@ dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
 body{background:var(--band)}header{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='260'%3E%3Ccircle cx='1350' cy='108' r='42' fill='%23ff8a65'/%3E%3Cpath fill='%23155a70' d='M700 260C850 190 960 176 1090 150c130-26 230-62 350-40v150z'/%3E%3Cpath fill='%2317627a' d='M980 260c110-52 200-40 290-74 70-27 120-34 170-28v102z'/%3E%3Cpath fill='%230d3f52' d='M0 260c200-62 330-22 520-32s300-50 470-34 260 52 450 20v46z'/%3E%3C/svg%3E") right bottom no-repeat,linear-gradient(100deg,#0a2f3f,#125066) #0c3547;color:#fff}header a{color:#ffd0be}header a:focus-visible{outline-color:#fff}.top img{border:4px solid #fff}h1{font-weight:800}
 .work{padding-top:14px}.card{border-radius:16px}.card b{color:light-dark(#b8401c,#ff9d7d);font-weight:800}.foot button::after{border-radius:16px}.tabs [aria-selected=true]{border-color:light-dark(#d9532a,#ff9d7d)}
 @media(max-width:1330px){header{background-position:right -150px bottom,0 0}}
+.card strong{text-wrap:balance}.lane h2{font-size:19px;font-weight:700;line-height:1.3;padding:0 6px}
+@media(min-width:901px){#grid{gap:16px;align-items:start}.lane{display:grid;gap:12px;align-content:start;background:light-dark(#d3e8ea,#12303c);border-radius:20px;padding:14px 12px 12px}.card{padding:14px 18px;gap:3px}.card b{font-size:24px}.card strong{margin-top:6px}.foot{padding-top:4px}}
+@media(max-width:900px){#grid{grid-template-columns:minmax(0,1fr);gap:26px}.lane{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lane h2{grid-column:1/-1}}
+@media(max-width:560px){.lane{grid-template-columns:minmax(0,1fr);gap:10px}}
 </style></head><body>
 <header><div class="top"><img alt="Portrait of Tavishi Yadav" src="headshot.webp" width="400" height="400"><div><h1>Tavishi Yadav</h1>
 <p>I build AI agents, automations and LLM evaluations. I have 4+ years of experience in product quality assurance at Freshworks and recently completed a Master's in Engineering Management at Cornell University. I am passionate about AI deployment and solutions engineering, product strategy and technology leadership.</p>
@@ -79,7 +83,9 @@ b:[['Problem','Teams often build an idea first and look for a customer later. We
 {id:'workbuddy',k:'Idea to launch plan',c:'For an AI product, as product manager',t:'WorkBuddy AI for remote teams',s:'A product concept with a tested prototype, a roadmap and pricing.',m:'Solo capstone, Indian School of Business, September 2024 to May 2025',
 b:[['Problem','Remote teams need better insight into their tasks and easier ways to work together.'],['What I did','Mapped a customer persona and journey, tested a Canva prototype of the core features, and planned the first version, pricing and launch.'],['Result','A product concept with a roadmap, a go-to-market strategy and measures for adoption and engagement.'],['Tools','Canva, customer persona, roadmap, Ansoff\'s Matrix']]}];
 const $=i=>document.getElementById(i),D=$('dlg');let n=0;
-$('grid').innerHTML=P.map((p,i)=>`<div class="card"><b>${p.k}</b><small>${p.c}</small><strong>${p.t}</strong><span>${p.s}</span><div class="foot"><button data-i="${i}" aria-label="See details: ${p.t}">See details</button>${p.u?`<a href="${p.u}">${p.l||'Code on GitHub'}</a>`:''}</div></div>`).join('');
+const L=[['AI agents and LLM evaluation',0,4],['Machine learning',4,7],['Product management',7,9]];
+const card=(p,i)=>`<div class="card"><b>${p.k}</b><small>${p.c}</small><strong>${p.t}</strong><span>${p.s}</span><div class="foot"><button data-i="${i}" aria-label="See details: ${p.t}">See details</button>${p.u?`<a href="${p.u}">${p.l||'Code on GitHub'}</a>`:''}</div></div>`;
+$('grid').innerHTML=L.map(([h,a,b])=>`<div class="lane" role="group" aria-label="${h}"><h2>${h}</h2>${P.slice(a,b).map((p,i)=>card(p,a+i)).join('')}</div>`).join('');
 const N=['projects','experience'],T=N.map((_,i)=>$('t'+i)),V=N.map($),hash=h=>{try{history.replaceState(null,'',h||location.pathname+location.search)}catch{}};
 const tab=(i,f)=>{T.forEach((t,k)=>{t.setAttribute('aria-selected',k==i);t.tabIndex=k==i?0:-1;V[k].hidden=k!=i});if(f)T[i].focus()};
 const pick=(i,f)=>{tab(i,f);hash(i?'#'+N[i]:'')};
