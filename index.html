@@ -411,6 +411,11 @@ html{scroll-padding-top:81px}
 html{scroll-padding-top:69px}
 #top #ty-menu{position:absolute;top:100%;left:0;right:0;width:auto;padding:4px 5% 12px;background:var(--night);border-top:0;border-bottom:1px solid #354361}
 }
+#journey .hist .y img:not(.plane){left:calc(100% + 6.5cqw)}
+@media(max-width:650px){
+#journey .hist>li:last-child .strand-mobile{height:112px}
+#top #journey .hist .y img:not(.plane){left:6px;top:116px}
+}
 </style></head><body>
 <div id="top" >
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -600,15 +605,15 @@ html{scroll-padding-top:69px}
 <b class="y">2016</b>
 <div class="slot edu" style="--cols:1/4"><div class="entry"><h3>B.Tech. in Computer Science and Engineering</h3><small>SRM Institute of Science and Technology</small><time>Jun 2016 – May 2020</time></div></div></li>
 <li style="--n:2"><b class="y">2020</b>
-<div class="slot job" style="--cols:2/3"><div class="entry"><h3>Software Engineer in Test Intern</h3><small>Freshworks, Chennai</small><time>Jan – Sep 2020</time></div>
-<div class="entry"><h3>Software Engineer, Test</h3><small>Freshworks, Chennai</small><time>Oct 2020 – Sep 2021</time></div></div></li>
+<div class="slot job" style="--cols:2/3"><div class="entry"><h3>Software Engineer, Test</h3><small>Freshworks, Chennai</small><time>Oct 2020 – Sep 2021</time></div>
+<div class="entry"><h3>Software Engineer in Test Intern</h3><small>Freshworks, Chennai</small><time>Jan – Sep 2020</time></div></div></li>
 <li style="--n:3"><b class="y">2022</b>
 <div class="slot job" style="--cols:3/5"><div class="entry"><h3>Software Engineer, Test</h3><small>Freshworks, Bengaluru</small><time>Oct 2022 – Mar 2024</time></div></div></li>
 <li style="--n:4"><b class="y">2023</b>
 <div class="slot edu" style="--cols:4/5"><div class="entry"><h3>Business Analytics</h3><small>PG level Advanced Certification Programme<br>IISc &amp; TalentSprint</small><time>Jun 2023 – Mar 2024</time></div></div></li>
 <li style="--n:5"><b class="y">2024</b>
-<div class="slot job" style="--cols:5/7"><div class="entry"><h3>Senior Software Engineer, Test</h3><small>Freshworks, Bengaluru</small><time>Apr 2024 – May 2025</time></div></div>
-<div class="slot edu" style="--cols:5/6"><div class="entry"><h3>Product Management</h3><small>Professional certificate<br>ISB Executive Education</small><time>Sep 2024 – May 2025</time></div></div></li>
+<div class="slot edu" style="--cols:5/6"><div class="entry"><h3>Product Management</h3><small>Professional certificate<br>ISB Executive Education</small><time>Sep 2024 – May 2025</time></div></div>
+<div class="slot job" style="--cols:5/7"><div class="entry"><h3>Senior Software Engineer, Test</h3><small>Freshworks, Bengaluru</small><time>Apr 2024 – May 2025</time></div></div></li>
 <li style="--n:6"><b class="y">2025<img class="plane" src="plane.webp" alt=""></b>
 <div class="slot edu degree" style="--cols:6/8"><div class="entry"><h3>M.Eng. in Engineering Management</h3><small>Cornell University, Ithaca</small><time>Aug 2025 – Dec 2026</time></div>
 <div class="entry club"><h3>Newsletter Lead</h3><small>Graduate Society of Women Engineers</small><time>Fall 2025 – Fall 2026</time></div>
@@ -616,10 +621,10 @@ html{scroll-padding-top:69px}
 <div class="entry club"><h3>Industry and Outreach Chair</h3><small>Graduate Product Management Club</small><time>Spring 2026</time></div></div></li>
 <li style="--n:7"><b class="y">2026<img src="ball.webp" alt=""></b>
 <div class="slot job yearend" style="--cols:7/8">
+<div class="entry"><h3>Grader, Applied AI for Technical Teams</h3><small>Cornell University</small><time>Aug – Dec 2026</time></div>
+<div class="entry"><h3>Product Analyst Intern</h3><small>SupplyBistro</small><time>May – Jul 2026</time></div>
 <div class="entry"><h3>Grader, Product Management</h3><small>Cornell University</small><time>Jan – May 2026</time></div>
 <div class="entry"><h3>Grader, Project Management</h3><small>Cornell University</small><time>Jan – May 2026</time></div>
-<div class="entry"><h3>Product Analyst Intern</h3><small>SupplyBistro</small><time>May – Jul 2026</time></div>
-<div class="entry"><h3>Grader, Applied AI for Technical Teams</h3><small>Cornell University</small><time>Aug – Dec 2026</time></div>
 </div></li>
 </ol>
 </section>
@@ -651,7 +656,7 @@ html{scroll-padding-top:69px}
 const root=document.getElementById('top'),q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
 const filters=all('.filters button');
 const ns='http://www.w3.org/2000/svg';
-all('.hist>li:not(:last-child)').forEach((item,index)=>{
+all('.hist>li').forEach((item,index)=>{
  const thread=document.createElementNS(ns,'svg');
  thread.setAttribute('class','strand-mobile');
  thread.setAttribute('viewBox','0 0 48 100');
