@@ -397,6 +397,20 @@ p,li{font-family:"DM Sans",Arial,sans-serif}
 #projects .filters button{font-size:11.5px}
 }
 }
+#journey .legend span:nth-child(3):before{background:#b4530f;border-radius:0;transform:rotate(45deg) scale(.85)}
+#journey .jpage .edu .club h3{color:#98450e}
+#journey .hist .degree .club{padding-top:0}
+#journey .hist .yearend h3{text-wrap:balance}
+#top .bar{position:sticky;top:0;z-index:20}
+#top .bar .wrap{position:static}
+#top .brand:hover{color:var(--gold)}
+#top :is(section,aside){scroll-margin-top:0}
+html{scroll-padding-top:81px}
+@media(max-width:800px){html{scroll-padding-top:71px}}
+@media(max-width:650px){
+html{scroll-padding-top:69px}
+#top #ty-menu{position:absolute;top:100%;left:0;right:0;width:auto;padding:4px 5% 12px;background:var(--night);border-top:0;border-bottom:1px solid #354361}
+}
 </style></head><body>
 <div id="top" >
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -462,15 +476,17 @@ p,li{font-family:"DM Sans",Arial,sans-serif}
 <circle cx="184" cy="23" r="18" fill="#1a9d8f"/><path d="M175 23L182 30L194 16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="184" cy="77" r="18" fill="#ffb829"/><path d="M184 68V78M184 85V86" stroke="#21335e" stroke-width="4" stroke-linecap="round"/>
 </g>
 </defs></svg>
-<div class="dark">
-<div class="wrap">
+<div class="bar dark"><div class="wrap">
 <header class="top">
-<a class="brand" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#bt-lagoon"/></svg>Tavishi Yadav</a>
+<a class="brand" href="#top" title="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#bt-lagoon"/></svg>Tavishi Yadav</a>
 <div class="phone-actions"><a href="mailto:tavishiyadav.pro@gmail.com" class="say">Get in touch <svg class="arrow" viewBox="0 0 20 20"><use href="#ty-arr"/></svg></a>
 <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="ty-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button></div>
 <nav id="ty-menu" aria-label="Portfolio" hidden><a href="#work">Featured work</a><a href="#experience">Experience</a><a href="#projects">More projects</a><a href="#journey">My journey</a><a href="#about">About me</a><a href="#contact">Contact</a></nav>
 <nav class="wide-nav" aria-label="Portfolio"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#journey">Journey</a><a href="#about">About</a><a href="mailto:tavishiyadav.pro@gmail.com" class="say">Get in touch <svg class="arrow" viewBox="0 0 20 20"><use href="#ty-arr"/></svg></a></nav>
 </header>
+</div></div>
+<div class="dark">
+<div class="wrap">
 <div class="hero">
 <div class="intro">
 <div class="hello"><svg viewBox="-12 -14 24 28" aria-hidden="true"><use href="#ty-spark"/></svg>Hi, I am Tavishi.</div>
@@ -577,7 +593,7 @@ p,li{font-family:"DM Sans",Arial,sans-serif}
 </section>
 <div id="journey">
 <section class="jpage" aria-label="Work and education timeline">
-<div class="jhead"><h2>My journey</h2><div class="legend"><span>Work</span><span>Education</span></div></div>
+<div class="jhead"><h2>My journey</h2><div class="legend"><span>Work</span><span>Education</span><span>Clubs</span></div></div>
 <ol class="hist">
 <li style="--n:1">
 <svg class="cord" aria-hidden="true" viewBox="0 0 900 58" preserveAspectRatio="none"><path d="M-5 30C45 7 90 53 137 30S235 14 285 30S385 48 438 30S492 7 506 28C521 52 474 50 486 27S542 12 572 30S650 49 709 30S795 10 824 27S864 50 912 23" stroke="currentColor" stroke-width="3.5" fill="none"/></svg>
@@ -594,12 +610,16 @@ p,li{font-family:"DM Sans",Arial,sans-serif}
 <div class="slot job" style="--cols:5/7"><div class="entry"><h3>Senior Software Engineer, Test</h3><small>Freshworks, Bengaluru</small><time>Apr 2024 – May 2025</time></div></div>
 <div class="slot edu" style="--cols:5/6"><div class="entry"><h3>Product Management</h3><small>Professional certificate<br>ISB Executive Education</small><time>Sep 2024 – May 2025</time></div></div></li>
 <li style="--n:6"><b class="y">2025<img class="plane" src="plane.webp" alt=""></b>
-<div class="slot edu degree" style="--cols:6/8"><div class="entry"><h3>M.Eng. in Engineering Management</h3><small>Cornell University, Ithaca</small><time>Aug 2025 – Dec 2026</time></div></div></li>
+<div class="slot edu degree" style="--cols:6/8"><div class="entry"><h3>M.Eng. in Engineering Management</h3><small>Cornell University, Ithaca</small><time>Aug 2025 – Dec 2026</time></div>
+<div class="entry club"><h3>Newsletter Lead</h3><small>Graduate Society of Women Engineers</small><time>Fall 2025 – Fall 2026</time></div>
+<div class="entry club"><h3>Vice President</h3><small>Graduate Product Management Club</small><time>Fall 2026</time></div>
+<div class="entry club"><h3>Industry and Outreach Chair</h3><small>Graduate Product Management Club</small><time>Spring 2026</time></div></div></li>
 <li style="--n:7"><b class="y">2026<img src="ball.webp" alt=""></b>
 <div class="slot job yearend" style="--cols:7/8">
-<div class="entry"><h3>Cornell grader</h3><small>Product Management &amp; Project Management</small><time>Jan – May 2026</time></div>
+<div class="entry"><h3>Grader, Product Management</h3><small>Cornell University</small><time>Jan – May 2026</time></div>
+<div class="entry"><h3>Grader, Project Management</h3><small>Cornell University</small><time>Jan – May 2026</time></div>
 <div class="entry"><h3>Product Analyst Intern</h3><small>SupplyBistro</small><time>May – Jul 2026</time></div>
-<div class="entry"><h3>Cornell grader</h3><small>Applied AI for Technical Teams</small><time>Aug – Dec 2026</time></div>
+<div class="entry"><h3>Grader, Applied AI for Technical Teams</h3><small>Cornell University</small><time>Aug – Dec 2026</time></div>
 </div></li>
 </ol>
 </section>
